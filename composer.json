@@ -3,7 +3,7 @@
 	"description": "Kirby Playground",
 	"license": "MIT",
 	"type": "kirby-plugin",
-	"version": "2.2.0",
+	"version": "2.2.1",
 	"authors": [
 		{
 			"name": "Thomas Günther",
@@ -21,6 +21,12 @@
 	"config": {
 		"allow-plugins": {
 			"getkirby/composer-installer": true
+		}
+	},
+	"extra": {
+		"installer-name": "playground",
+		"kirby": {
+			"compatible": "^4.0 || ^5.0 || ^6.0"
 		}
 	}
 }
