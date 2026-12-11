@@ -1,7 +1,13 @@
 /**
  * Writes the computed value of each token next to it: a colour as hex, a length in rem or px
  */
-for (const element of document.querySelectorAll(".playground-ui-value")) {
+function writeValues() {
+	for (const element of document.querySelectorAll(".playground-ui-value")) {
+		writeValue(element);
+	}
+}
+
+function writeValue(element) {
 	const { value, token, property = value === "color" ? "background-color" : "inline-size" } = element.dataset;
 	const probe = document.createElement("span");
 
@@ -28,6 +34,9 @@ for (const element of document.querySelectorAll(".playground-ui-value")) {
 		element.textContent = computed;
 	}
 }
+
+writeValues();
+addEventListener("resize", writeValues);
 
 /**
  * Sizes the frame to the case inside it, as soon as it renders rather than once every image has loaded
