@@ -29,7 +29,7 @@ class VirtualFile extends File
 
 	public function mediaUrl(string|null $filename = null): string
 	{
-		return url('media/playground/' . $this->mediaHash() . '/' . ($filename ?? $this->filename()));
+		return kirby()->url('media') . '/playground/' . $this->mediaHash() . '/' . ($filename ?? $this->filename());
 	}
 
 	public function mediaToken(): string
